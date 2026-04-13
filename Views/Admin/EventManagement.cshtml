@@ -1,0 +1,31 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.Events>
+
+@{
+    ViewData["Title"] = "Etkinlik Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Etkinlik Yönetimi</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">Tüm Etkinlikler</div>
+        <div class="card-body p-0">
+            <table class="table mb-0">
+                <thead><tr><th>Adı</th><th>Tarih</th><th>Konum</th><th>Kategori</th><th>Bilet Sayısı</th></tr></thead>
+                <tbody>
+                @foreach (var ev in Model)
+                {
+                    <tr>
+                        <td>@ev.Name</td>
+                        <td>@ev.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@ev.Location</td>
+                        <td>@ev.Category</td>
+                        <td>@(ev.EventTickets?.Count ?? 0)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,46 @@
+@model EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.EventTickets
+
+@{
+    ViewData["Title"] = "Bilet Türünü Sil";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3 class="card-title mb-0">@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                Bu bilet türünü silmek istediğinizden emin misiniz?
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3">Etkinlik</dt>
+                <dd class="col-sm-9">@Model.Event?.Name</dd>
+
+                <dt class="col-sm-3">Bilet Türü</dt>
+                <dd class="col-sm-9">@Model.TicketType</dd>
+
+                <dt class="col-sm-3">Fiyat</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+                <dt class="col-sm-3">Toplam Bilet</dt>
+                <dd class="col-sm-9">@Model.TotalTickets</dd>
+
+                <dt class="col-sm-3">Satılan Bilet</dt>
+                <dd class="col-sm-9">@Model.SoldTickets</dd>
+            </dl>
+
+            <form asp-action="Delete" class="mt-3">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Sil
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Listeye Dön
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

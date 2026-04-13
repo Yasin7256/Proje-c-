@@ -1,0 +1,176 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.Events>
+
+@{
+    ViewData["Title"] = "Etkinlikler";
+    ViewData["Subtitle"] = "Tüm etkinlikleri keşfedin";
+}
+
+<div class="container py-4">
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="d-flex justify-content-end mb-4">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>
+                Yeni Etkinlik Ekle
+            </a>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Filtrele</h5>
+                    <form id="filterForm">
+                        <div class="mb-3">
+                            <label class="form-label">Kategori</label>
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">Tümü</option>
+                                <option value="Konser">Konser</option>
+                                <option value="Tiyatro">Tiyatro</option>
+                                <option value="Spor">Spor</option>
+                                <option value="Stand-Up">Stand-Up</option>
+                                <option value="Festival">Festival</option>
+                                <option value="Sergi">Sergi</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şehir</label>
+                            <select class="form-select" id="cityFilter">
+                                <option value="">Tümü</option>
+                                <option value="İstanbul">İstanbul</option>
+                                <option value="Ankara">Ankara</option>
+                                <option value="İzmir">İzmir</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tarih Aralığı</label>
+                            <select class="form-select" id="dateFilter">
+                                <option value="">Tümü</option>
+                                <option value="today">Bugün</option>
+                                <option value="week">Bu Hafta</option>
+                                <option value="month">Bu Ay</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-4 event-card-wrapper">
+                        <div class="card h-100 shadow-sm border-0">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name">
+                            }
+                            else
+                            {
+                                <img src="/images/events/placeholder.svg" class="card-img-top" alt="@item.Name">
+                            }
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <span class="badge bg-primary">
+                                        <i class="far fa-calendar me-1"></i>
+                                        @item.Date.ToString("dd MMM")
+                                    </span>
+                                    <span class="badge bg-secondary">@item.Category</span>
+                                </div>
+                                <h5 class="card-title mb-2">@item.Name</h5>
+                                <p class="card-text text-muted mb-3">
+                                    <i class="fas fa-map-marker-alt me-2"></i>
+                                    @item.Location
+                                </p>
+                                <p class="card-text mb-4">
+                                    @(item.Description?.Length > 100 ? item.Description.Substring(0, 97) + "..." : item.Description)
+                                </p>
+                                @if (item.EventTickets != null && item.EventTickets.Any())
+                                {
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-muted">Biletler</span>
+                                        <span class="event-price">@item.EventTickets.Min(et => et.Price)₺'den başlayan</span>
+                                    </div>
+                                }
+                                <div class="d-grid">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">
+                                        Detayları Gör
+                                        <i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Filtreleme işlemleri için JavaScript kodları
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const cityFilter = document.getElementById('cityFilter');
+            const dateFilter = document.getElementById('dateFilter');
+            const eventCards = document.querySelectorAll('.event-card-wrapper');
+
+            function filterEvents() {
+                const selectedCategory = categoryFilter.value.toLowerCase();
+                const selectedCity = cityFilter.value.toLowerCase();
+                const selectedDate = dateFilter.value;
+
+                eventCards.forEach(card => {
+                    const category = card.querySelector('.badge.bg-secondary').textContent.toLowerCase();
+                    const city = card.querySelector('.fa-map-marker-alt').nextSibling.textContent.trim().toLowerCase();
+                    const date = new Date(card.querySelector('.badge.bg-primary').textContent.trim());
+
+                    let showCard = true;
+
+                    if (selectedCategory && category !== selectedCategory) {
+                        showCard = false;
+                    }
+
+                    if (selectedCity && !city.includes(selectedCity)) {
+                        showCard = false;
+                    }
+
+                    if (selectedDate) {
+                        const today = new Date();
+                        const weekFromNow = new Date();
+                        weekFromNow.setDate(today.getDate() + 7);
+                        const monthFromNow = new Date();
+                        monthFromNow.setMonth(today.getMonth() + 1);
+
+                        switch (selectedDate) {
+                            case 'today':
+                                if (date.toDateString() !== today.toDateString()) {
+                                    showCard = false;
+                                }
+                                break;
+                            case 'week':
+                                if (date > weekFromNow || date < today) {
+                                    showCard = false;
+                                }
+                                break;
+                            case 'month':
+                                if (date > monthFromNow || date < today) {
+                                    showCard = false;
+                                }
+                                break;
+                        }
+                    }
+
+                    card.style.display = showCard ? '' : 'none';
+                });
+            }
+
+            categoryFilter.addEventListener('change', filterEvents);
+            cityFilter.addEventListener('change', filterEvents);
+            dateFilter.addEventListener('change', filterEvents);
+        });
+    </script>
+}

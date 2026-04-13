@@ -1,0 +1,40 @@
+﻿Id;Description;Category;MaxAttendees;Organizer;EventId
+1;Muhteşem sanatçılarla unutulmaz bir yaz gecesi! En sevilen şarkılar ve eğlenceli anlar sizi bekliyor.;Konser;5000;Müzik Prodüksiyon A.Ş.;1
+2;Çağdaş sanatın en etkileyici eserleri bu sergide buluşuyor.;Sergi;1000;Sanat Vakfı;2
+3;Türkiye'nin en sevilen komedyenleri ile kahkaha dolu bir gece!;Stand-Up;500;Gülmece Prodüksiyon;3
+4;Dünyaca ünlü orkestra ve solistlerle klasik müziğin en güzel eserleri.;Konser;800;Klasik Müzik Derneği;4
+5;Sağlıklı yaşam, spor aktiviteleri, workshoplar ve daha fazlası!;Festival;2000;Aktif Yaşam Derneği;5
+6;Yaz gecelerinde yıldızların altında film keyfi!;Sinema;1000;Beyoğlu Film Festivali;6
+7;Gece boyunca en iyi korku filmleri arka arkaya gösterimde.;Sinema;800;Film Fabrikası;7
+8;William Shakespeare’in ölümsüz eseri Hamlet sahnede!;Tiyatro;500;İstanbul Büyükşehir Belediyesi Şehir Tiyatroları;8
+9;Minikler için eğlenceli tiyatro gösterimleri!;Tiyatro;700;İzmir Kültür Vakfı;9
+10;Türkiye’nin en iyi rock grupları sahne alıyor.;Konser;6000;Rock Production;10
+11;Spor, müzik, dans ve eğlence bir arada!;Festival;15000;Gençlik Spor Bakanlığı;11
+12;Anadolu Rock müziğinin en sevilen grupları aynı sahnede!;Konser;3000;Anadolu Müzik Vakfı;12
+13;Dünyaca ünlü caz sanatçılarından akustik performanslar.;Konser;500;İstanbul Caz Derneği;13
+14;William Shakespeare’in unutulmaz eserlerinden Kral Lear sahnede.;Tiyatro;600;Devlet Tiyatroları Genel Müdürlüğü;14
+15;Minik seyirciler için interaktif çocuk tiyatrosu.;Tiyatro;400;Çocuk Tiyatrosu Derneği;15
+16;Sinemanın unutulmaz klasik filmleri bir arada.;Sinema;500;Kültür Bakanlığı;16
+17;Bilim kurgunun en iyi örnekleri arka arkaya gösterimde.;Sinema;700;Sinema Kulübü;17
+18;Gençler için müzik, eğlence ve spor bir arada!;Festival;10000;Gençlik Spor Bakanlığı;18
+19;Ege mutfağının en lezzetli yemekleri burada!;Festival;2000;Ege Mutfak Derneği;19
+20;İstanbul Boğazı’nda yüzme heyecanı!;Spor;1000;Türkiye Yüzme Federasyonu;20
+21;Türkiye Voleybol Şampiyonası Büyük Final;Spor;1500;Türkiye Voleybol Federasyonu;21
+22;Sanatçılar eşliğinde atölye çalışmaları.;Sanat;200;Güzel Sanatlar Derneği;22
+23;Modern sanatın en iyi örnekleri bu sergide.;Sanat;500;İstanbul Modern;23
+24;Tarihi yarımadada rehber eşliğinde kültürel yürüyüş.;Kültür;100;İstanbul Kültür ve Turizm Müdürlüğü;24
+25;Kapadokya’nın eşsiz manzarasında balon turu.;Kültür;500;Kapadokya Turizm Derneği;25
+26;Dünyaca ünlü jazz sanatçılarıyla unutulmaz bir gece.;Konser;2000;Jazz İstanbul Derneği;26
+27;En sevilen metal gruplarının sahne alacağı unutulmaz gece.;Konser;5000;Rock Production;27
+28;Türkiye’nin en sevilen komedi oyunları tek sahnede buluşuyor.;Tiyatro;700;İstanbul Büyükşehir Belediyesi Şehir Tiyatroları;28
+29;William Shakespeare’in ölümsüz aşk hikayesi sahnede.;Tiyatro;600;Devlet Tiyatroları Genel Müdürlüğü;29
+30;Açık havada film keyfi. Yıldızların altında sinema keyfi yaşayın.;Sinema;1000;Beyoğlu Sinema Festivali;30
+31;Dünyaca ünlü belgeseller arka arkaya gösterimde.;Sinema;500;Kültür Bakanlığı;31
+32;Dünyanın dört bir yanından yemekler, ustalarla buluşuyor.;Festival;10000;Ege Mutfak Derneği;32
+33;Doğa ile iç içe kamp etkinlikleri ve açık hava aktiviteleri.;Festival;5000;Doğa Derneği;33
+34;İstanbul’un eşsiz güzellikleri arasında maraton keyfi.;Spor;10000;Türkiye Atletizm Federasyonu;34
+35;Türkiye’nin en büyük plaj voleybolu turnuvası.;Spor;2000;Türkiye Voleybol Federasyonu;35
+36;Heykel yapımı üzerine sanat atölyesi.;Sanat;100;Güzel Sanatlar Derneği;36
+37;Osmanlı dönemine ait minyatür eserler sergileniyor.;Sanat;300;Kültür Bakanlığı;37
+38;Osmanlı İmparatorluğu’nun başkentinde tarihi bir yürüyüş.;Kültür;200;İstanbul Kültür ve Turizm Müdürlüğü;38
+39;Kapadokya’nın kültürel mirası kutlanıyor.;Kültür;1000;Kapadokya Turizm Derneği;39

@@ -1,0 +1,184 @@
+@model EtkinlikBiletSatisSitesi.Models.ViewModels.BuyTicketViewModel
+
+@{
+    ViewData["Title"] = "Bilet Satın Al";
+}
+
+<h1>Bilet Satın Al</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Bilet Bilgileri</h4>
+        <dl class="row">
+            <dt class="col-sm-4">Etkinlik</dt>
+            <dd class="col-sm-8">@Model.EventName</dd>
+
+            <dt class="col-sm-4">Bilet Türü</dt>
+            <dd class="col-sm-8">@Model.TicketType</dd>
+
+            <dt class="col-sm-4">Fiyat</dt>
+            <dd class="col-sm-8">@Model.Price.ToString("C")</dd> @* Para birimi formatı *@
+
+            <dt class="col-sm-4">Tarih</dt>
+            <dd class="col-sm-8">@Model.EventStartDate.ToString("dd MMMM yyyy HH:mm")</dd>
+
+            <dt class="col-sm-4">Konum</dt>
+            <dd class="col-sm-8">@Model.EventLocation</dd>
+        </dl>
+    </div>
+    <div class="col-md-6">
+        <h4>Ödeme Bilgileri</h4>
+        <div class="alert alert-info">Satın alma işlemi için giriş yapmış olmanız gerekmektedir. Bilgileriniz otomatik olarak kullanılacaktır.</div>
+        <form asp-action="Buy" id="paymentForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @* EventTicketId'yi POST action'a göndermek için gizli alan *@
+            <input type="hidden" asp-for="EventTicketId" />
+
+            @* ViewModel'deki diğer readonly alanları da gizli olarak gönderebiliriz ki
+               eğer validation fail olursa formu tekrar doldurabilelim.
+               Şimdilik sadece EventTicketId yeterli. *@
+            @*
+            <input type="hidden" asp-for="TicketType" />
+            <input type="hidden" asp-for="Price" />
+            <input type="hidden" asp-for="EventName" />
+            <input type="hidden" asp-for="EventStartDate" />
+            <input type="hidden" asp-for="EventLocation" />
+            *@
+
+            <div class="form-group mb-3">
+                <label asp-for="PaymentMethod" class="control-label"></label>
+                <select asp-for="PaymentMethod" class="form-control" id="paymentMethod">
+                    <option value="">Ödeme Yöntemi Seçiniz</option>
+                    <option value="creditCard">Kredi Kartı</option>
+                    <option value="cashOnDelivery">Kapıda Ödeme</option>
+                </select>
+                <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" placeholder="5XX XXX XX XX" />
+                <small class="form-text text-muted">Başında 0 olmadan 10 haneli telefon numarası giriniz</small>
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div id="creditCardFields" style="display: none;">
+                <div class="form-group mb-3">
+                    <label asp-for="CardHolderName" class="control-label"></label>
+                    <input asp-for="CardHolderName" class="form-control" />
+                    <span asp-validation-for="CardHolderName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="CardNumber" class="control-label"></label>
+                    <input asp-for="CardNumber" class="form-control" placeholder="1234 5678 9012 3456" />
+                    <span asp-validation-for="CardNumber" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="ExpiryMonth" class="control-label"></label>
+                            <select asp-for="ExpiryMonth" class="form-control">
+                                <option value="">Ay Seçiniz</option>
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i">@i.ToString("00")</option>
+                                }
+                            </select>
+                            <span asp-validation-for="ExpiryMonth" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="ExpiryYear" class="control-label"></label>
+                            <select asp-for="ExpiryYear" class="form-control">
+                                <option value="">Yıl Seçiniz</option>
+                                @for (int i = 25; i <= 99; i++)
+                                {
+                                    <option value="@i">@i</option>
+                                }
+                            </select>
+                            <span asp-validation-for="ExpiryYear" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="CVV" class="control-label"></label>
+                    <input asp-for="CVV" class="form-control" placeholder="123" />
+                    <span asp-validation-for="CVV" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div id="cashOnDeliveryFields" style="display: none;">
+                <div class="form-group mb-3">
+                    <label asp-for="DeliveryAddress" class="control-label"></label>
+                    <textarea asp-for="DeliveryAddress" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="DeliveryAddress" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    Satın Al (@Model.Price.ToString("C"))
+                </button>
+                <a asp-controller="Events" asp-action="Details" asp-route-id="@ViewBag.EventId" class="btn btn-outline-secondary ms-2">
+                    <i class="fas fa-times me-2"></i>
+                    İptal
+                </a> @* EventId ViewBag ile gönderilmeli *@
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            $('#paymentMethod').change(function() {
+                var selectedMethod = $(this).val();
+                $('#creditCardFields').hide();
+                $('#cashOnDeliveryFields').hide();
+                
+                if (selectedMethod === 'creditCard') {
+                    $('#creditCardFields').show();
+                } else if (selectedMethod === 'cashOnDelivery') {
+                    $('#cashOnDeliveryFields').show();
+                }
+            });
+
+            // Card number formatting
+            $('#CardNumber').on('input', function() {
+                var value = $(this).val().replace(/\D/g, '');
+                if (value.length > 16) {
+                    value = value.substr(0, 16);
+                }
+                $(this).val(value);
+            });
+
+            // CVV formatting
+            $('#CVV').on('input', function() {
+                var value = $(this).val().replace(/\D/g, '');
+                if (value.length > 3) {
+                    value = value.substr(0, 3);
+                }
+                $(this).val(value);
+            });
+
+            // Phone number formatting
+            $('#Phone').on('input', function() {
+                var value = $(this).val().replace(/\D/g, '');
+                if (value.length > 10) {
+                    value = value.substr(0, 10);
+                }
+                if (value.length > 0 && value[0] !== '5') {
+                    value = '5' + value.substr(1);
+                }
+                $(this).val(value);
+            });
+        });
+    </script>
+}

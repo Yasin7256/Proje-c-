@@ -1,0 +1,71 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.SoldTickets>
+
+@{
+    ViewData["Title"] = "Satılan Biletler";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Satılan Biletler</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Tüm Satılan Biletler</h6>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    Henüz satılan bilet bulunmamaktadır.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Etkinlik</th>
+                                <th>Bilet Türü</th>
+                                <th>Katılımcı</th>
+                                <th>Satın Alma Tarihi</th>
+                                <th>Ödenen Tutar</th>
+                                <th>Koltuk No</th>
+                                <th>Durum</th>
+                                <th>QR Kod</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ticket in Model)
+                            {
+                                <tr>
+                                    <td>@(ticket.EventTicket?.Event?.Name ?? "Bilinmiyor")</td>
+                                    <td>@(ticket.EventTicket?.TicketType ?? "Bilinmiyor")</td>
+                                    <td>@ticket.FirstName @ticket.LastName</td>
+                                    <td>@ticket.PurchaseDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td>@ticket.PaidAmount.ToString("C")</td>
+                                    <td>@(ticket.SeatNumber ?? "-")</td>
+                                    <td>
+                                        @if (ticket.IsUsed)
+                                        {
+                                            <span class="badge bg-success">Kullanıldı</span>
+                                        }
+                                        else if (ticket.IsCancelled)
+                                        {
+                                            <span class="badge bg-danger">İptal Edildi</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-primary">Aktif</span>
+                                        }
+                                    </td>
+                                    <td>@ticket.QRCode</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div> 

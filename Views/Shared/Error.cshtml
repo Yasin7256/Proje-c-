@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Hata";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="text-center">
+        <h1 class="h3 mb-4 text-gray-800">Bir Hata Oluştu</h1>
+        <p class="lead">İşleminiz sırasında beklenmeyen bir hata oluştu.</p>
+        <p>Lütfen daha sonra tekrar deneyin veya yönetici ile iletişime geçin.</p>
+        <a href="javascript:history.back()" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Geri Dön
+        </a>
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger mt-3">
+                <pre>@ViewBag.ErrorMessage</pre>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,178 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.Events>
+@{
+    ViewData["Title"] = "Kampüs Etkinliklerini Keşfet";
+    ViewData["Subtitle"] = "Bahar şenlikleri, kulüp toplantıları ve konferans biletleri tek tıkla elinde!";
+}
+
+@section Hero {
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 text-white mb-4">Kampüsündeki Etkinlikleri Keşfet</h1>
+                    <p class="lead mb-4">Bahar şenlikleri, kulüp toplantıları ve konferans biletleri tek tıkla elinde!</p>
+                    <div class="d-flex gap-3">
+                        <a href="/Events" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calendar-check me-2"></i>
+                            Etkinlikleri Keşfet
+                        </a>
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <a href="/Account/Register" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Üye Ol
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6 d-none d-md-block">
+                    <img src="/images/events/event_1_yaz_konseri_2024.jpg" alt="Etkinlik İllüstrasyonu" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-calendar-check fa-3x mb-3 text-primary"></i>
+                <h3 class="stats-number">250+</h3>
+                <p class="text-muted">Kampüs Etkinliği</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-users fa-3x mb-3 text-primary"></i>
+                <h3 class="stats-number">8.000+</h3>
+                <p class="text-muted">Mutlu Öğrenci</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-ticket-alt fa-3x mb-3 text-primary"></i>
+                <h3 class="stats-number">15.000+</h3>
+                <p class="text-muted">Satılan Bilet</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="featured-events mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Öne Çıkan Kampüs Etkinlikleri</h2>
+            <a href="/Events" class="btn btn-outline-primary">
+                Tümünü Gör
+                <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+        <div class="row">
+            @await Component.InvokeAsync("FeaturedEvents")
+        </div>
+    </section>
+
+    <section class="categories mb-5">
+        <h2 class="mb-4">Kampüs Etkinlik Kategorileri</h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-4 rounded bg-light">
+                    <i class="fas fa-music fa-2x mb-3 text-primary"></i>
+                    <h5>Şenlikler</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-4 rounded bg-light">
+                    <i class="fas fa-theater-masks fa-2x mb-3 text-primary"></i>
+                    <h5>Konferanslar</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-4 rounded bg-light">
+                    <i class="fas fa-futbol fa-2x mb-3 text-primary"></i>
+                    <h5>Kulüp Etkinlikleri</h5>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="category-card text-center p-4 rounded bg-light">
+                    <i class="fas fa-microphone fa-2x mb-3 text-primary"></i>
+                    <h5>Kariyer Günleri</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-us mb-5">
+        <h2 class="text-center mb-5">Neden Kampüs Bilet?</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                    </div>
+                    <h4>Öğrenci Dostu</h4>
+                    <p class="text-muted">Öğrenci indirimleri ve ücretsiz etkinlikler için tek platform</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-headset fa-3x text-primary"></i>
+                    </div>
+                    <h4>Hızlı Kayıt</h4>
+                    <p class="text-muted">Üniversite e-postanla 30 saniyede üye ol, anında bilet al</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="icon-wrapper mb-3">
+                        <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                    </div>
+                    <h4>Her Cihazdan Erişim</h4>
+                    <p class="text-muted">Telefon, tablet veya bilgisayarından kolayca biletini al</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter bg-light p-5 rounded">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3>Kampüs Etkinliklerini Kaçırma!</h3>
+                <p class="text-muted mb-0">Yeni şenlikler, konferanslar ve kulüp etkinlikleri için bültenimize abone ol.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="d-flex gap-2">
+                    <input type="email" class="form-control" placeholder="E-posta adresiniz">
+                    <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        // Animasyonlu sayaç efekti için
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Sayfa yüklendiğinde animasyonları başlat
+        document.addEventListener('DOMContentLoaded', function() {
+            const statsNumbers = document.querySelectorAll('.stats-number');
+            statsNumbers.forEach(number => {
+                const finalValue = parseInt(number.innerText.replace(/\D/g,''));
+                animateValue(number, 0, finalValue, 2000);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,97 @@
+@model EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.Events
+
+@{
+    ViewData["Title"] = "Yeni Etkinlik Oluştur";
+    ViewData["Subtitle"] = "Yeni bir etkinlik ekleyin";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">Etkinlik Bilgileri</h4>
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Etkinlik Adı</label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Açıklama</label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Date" class="form-label">Tarih ve Saat</label>
+                                <input asp-for="Date" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="Date" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Location" class="form-label">Konum</label>
+                                <input asp-for="Location" class="form-control" />
+                                <span asp-validation-for="Location" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageUrl" class="form-label">Görsel URL</label>
+                            <input asp-for="ImageUrl" class="form-control" />
+                            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <small class="text-muted">Etkinlik için bir görsel URL'si girin</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Category" class="form-label">Kategori</label>
+                                <select asp-for="Category" class="form-select">
+                                    <option value="">Kategori Seçin</option>
+                                    <option value="Konser">Konser</option>
+                                    <option value="Tiyatro">Tiyatro</option>
+                                    <option value="Spor">Spor</option>
+                                    <option value="Stand-Up">Stand-Up</option>
+                                    <option value="Festival">Festival</option>
+                                    <option value="Sergi">Sergi</option>
+                                </select>
+                                <span asp-validation-for="Category" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="MaxAttendees" class="form-label">Maksimum Katılımcı</label>
+                                <input asp-for="MaxAttendees" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="MaxAttendees" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Organizer" class="form-label">Organizatör</label>
+                            <input asp-for="Organizer" class="form-control" />
+                            <span asp-validation-for="Organizer" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Listeye Dön
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>
+                                Etkinliği Oluştur
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

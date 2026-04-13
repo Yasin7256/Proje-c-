@@ -1,0 +1,61 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.SoldTickets>
+
+@{
+    ViewData["Title"] = "Bilet Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Bilet Yönetimi</h1>
+    <div class="card mb-4">
+        <div class="card-header">Tüm Satılan Biletler</div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" id="nameSearch" class="form-control" placeholder="İsim ile ara...">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" id="eventSearch" class="form-control" placeholder="Etkinlik ile ara...">
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>Etkinlik</th><th>Bilet Türü</th><th>Katılımcı</th><th>Satın Alma</th><th>Tutar</th></tr></thead>
+                    <tbody>
+                    @foreach (var ticket in Model)
+                    {
+                        <tr>
+                            <td>@(ticket.EventTicket?.Event?.Name ?? "Etkinlik Adı Yok")</td>
+                            <td>@(ticket.EventTicket?.TicketType ?? "Bilet Türü Yok")</td>
+                            <td>@ticket.FirstName @ticket.LastName</td>
+                            <td>@ticket.PurchaseDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@ticket.PaidAmount.ToString("C")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $("#nameSearch, #eventSearch").on("keyup", function() {
+                var nameValue = $("#nameSearch").val().toLowerCase();
+                var eventValue = $("#eventSearch").val().toLowerCase();
+                
+                $("table tbody tr").filter(function() {
+                    var nameMatch = $(this).find("td:eq(2)").text().toLowerCase().indexOf(nameValue) > -1;
+                    var eventMatch = $(this).find("td:eq(0)").text().toLowerCase().indexOf(eventValue) > -1;
+                    $(this).toggle(nameMatch && eventMatch);
+                });
+            });
+        });
+    </script>
+} 

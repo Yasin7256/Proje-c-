@@ -1,0 +1,91 @@
+g@model EtkinlikBiletSatisSitesi.Models.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Admin Dashboard</h1>
+
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Toplam Etkinlik</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalEvents</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Toplam Bilet</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalTickets</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Toplam Katılımcı</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalAttendees</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Satılan Bilet</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalSoldTickets</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Son Etkinlikler</div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <thead><tr><th>Adı</th><th>Tarih</th><th>Konum</th></tr></thead>
+                        <tbody>
+                        @foreach (var ev in Model.RecentEvents)
+                        {
+                            <tr>
+                                <td>@ev.Name</td>
+                                <td>@ev.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>@ev.Location</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">Son Katılımcılar</div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <thead><tr><th>Ad Soyad</th></tr></thead>
+                        <tbody>
+                        @foreach (var attendee in Model.RecentAttendees)
+                        {
+                            <tr>
+                                <td>@attendee.FirstName @attendee.LastName</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+} 

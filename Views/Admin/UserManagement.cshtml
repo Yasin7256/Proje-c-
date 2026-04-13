@@ -1,0 +1,132 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.Attendees>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Kullanıcı Yönetimi</h1>
+
+    <div class="card mb-4">
+        <div class="card-header">Tüm Katılımcılar</div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" id="userSearch" class="form-control" placeholder="İsim veya email ile ara...">
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Email</th>
+                            <th>Telefon</th>
+                            <th>Kullanıcı No</th>
+                            <th>Bilet Sayısı</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var attendee in Model)
+                    {
+                        <tr>
+                            <td>@attendee.FirstName @attendee.LastName</td>
+                            <td>@attendee.Email</td>
+                            <td>@(attendee.Phone ?? "Telefon Yok")</td>
+                            <td>@attendee.Id</td>
+                            <td>@(attendee.SoldTickets?.Count ?? 0)</td>
+                            <td>
+                                <button class="btn btn-info btn-sm" onclick="showUserDetails('@attendee.Id')">
+                                    <i class="fas fa-info-circle"></i> Detaylar
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="confirmDelete('@attendee.Id', '@attendee.FirstName @attendee.LastName')">
+                                    <i class="fas fa-trash"></i> Sil
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kullanıcı Detayları Modal -->
+<div class="modal fade" id="userDetailsModal" tabindex="-1" role="dialog" aria-labelledby="userDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userDetailsModalLabel">Kullanıcı Detayları</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="userDetailsContent">
+                <!-- Detaylar AJAX ile yüklenecek -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Silme Onay Modal -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmModalLabel">Kullanıcı Silme Onayı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Bu kullanıcıyı silmek istediğinizden emin misiniz?</p>
+                <p id="deleteUserName" class="font-weight-bold"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Sil</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $("#userSearch").on("keyup", function() {
+                var value = $(this).val().toLowerCase();
+                $("table tbody tr").filter(function() {
+                    var nameMatch = $(this).find("td:eq(0)").text().toLowerCase().indexOf(value) > -1;
+                    var emailMatch = $(this).find("td:eq(1)").text().toLowerCase().indexOf(value) > -1;
+                    $(this).toggle(nameMatch || emailMatch);
+                });
+            });
+        });
+
+        function showUserDetails(userId) {
+            $.get('/Admin/GetUserDetails/' + userId, function(data) {
+                $('#userDetailsContent').html(data);
+                $('#userDetailsModal').modal('show');
+            });
+        }
+
+        function confirmDelete(userId, userName) {
+            $('#deleteUserName').text(userName);
+            $('#deleteConfirmModal').modal('show');
+            
+            $('#confirmDeleteBtn').off('click').on('click', function() {
+                $.post('/Admin/DeleteUser/' + userId, function(response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert('Kullanıcı silinirken bir hata oluştu: ' + response.message);
+                    }
+                });
+            });
+        }
+    </script>
+} 

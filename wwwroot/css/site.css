@@ -1,0 +1,392 @@
+/* Custom Variables */
+:root {
+    --primary-color: #6c3fc5;       /* Kampüs moru */
+    --secondary-color: #00bcd4;     /* Canlı turkuaz */
+    --accent-color: #a259ff;        /* Parlak leylak */
+    --background-color: #f4f2fb;    /* Hafif mor tintli arka plan */
+    --text-color: #1e1e2e;          /* Koyu metin */
+}
+
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+/* Header & Navigation */
+.navbar {
+    background-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: white !important;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #6c3fc5 0%, #00bcd4 100%);
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 6rem 0;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+    animation: heroGlow 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes heroGlow {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(5%, 5%); }
+}
+
+/* Event Cards */
+.event-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card .card-img-top {
+    border-radius: 10px 10px 0 0;
+    height: 200px;
+    object-fit: cover;
+}
+
+.event-card .card-body {
+    padding: 1.5rem;
+}
+
+.event-card .card-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.event-price {
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #6c3fc5, #a259ff);
+    border: none;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(108, 63, 197, 0.35);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a32a8, #8a40e0);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 63, 197, 0.5);
+}
+
+/* Forms */
+.form-control {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3rem 0;
+    margin-top: 4rem;
+}
+
+/* Ticket Details */
+.ticket-details {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 4rem 0;
+    }
+    
+    .event-card .card-img-top {
+        height: 150px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Status Messages */
+.alert {
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+}
+
+/* Event Details Page */
+.event-details {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.event-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.event-info {
+    margin-bottom: 2rem;
+}
+
+.event-description {
+    line-height: 1.8;
+    color: #666;
+}
+
+/* Ticket Types Section */
+.ticket-type {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent-color);
+}
+
+.ticket-type:hover {
+    background-color: #f1f3f5;
+}
+
+/* User Dashboard */
+.dashboard-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.stats-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Utilities */
+.text-muted {
+    color: #6c757d !important;
+}
+
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 30px;
+}
+
+.badge-primary {
+    background-color: var(--accent-color);
+}
+
+.badge-secondary {
+    background-color: var(--secondary-color);
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Bootstrap focus outline rengini özelleştir */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(13, 110, 253, 0.5); /* Bootstrap primary renginin yarı saydam hali */
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  /* Kampüs temalı hafif mor gradyan arka plan */
+  background: linear-gradient(160deg, #f4f2fb 0%, #e8f7fa 100%);
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+    flex: 1; /* İçeriğin footer'ı aşağı itmesini sağla */
+}
+
+
+/* Navbar Stilleri */
+.navbar {
+    box-shadow: 0 2px 5px rgba(0,0,0,.2); /* Gölgeyi biraz daha belirgin yap */
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.navbar-brand {
+    font-weight: 600; /* Biraz daha kalın font */
+    color: #ffffff !important; /* Beyaz renk */
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.75); /* Link rengi */
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: #ffffff; /* Hover/focus rengi */
+}
+
+.navbar-dark .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.2); /* Toggler kenarlık rengi */
+}
+
+.navbar-dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+
+/* Anasayfa Kart Stilleri */
+.card {
+    transition: transform .2s ease-in-out, box-shadow .2s ease-in-out;
+    border: none;
+    border-radius: 0.5rem; /* Daha yuvarlak köşeler */
+    overflow: hidden; /* Resmin köşelerini de yuvarlatmak için */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.15)!important; /* Daha belirgin gölge */
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.card-img-top { /* Eğer resim eklenirse */
+    height: 200px;
+    object-fit: cover; /* Resmin orantısını koruyarak kaplamasını sağla */
+}
+
+
+/* Tablo Stilleri */
+.table {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,.075);
+    border-radius: 0.3rem; /* Tablo köşelerini yuvarlat */
+    overflow: hidden; /* Yuvarlatılmış köşelerin düzgün görünmesi için */
+    margin-top: 1rem; /* Üst boşluk */
+}
+
+.table thead.table-dark th {
+    background-color: #343a40; /* Koyu başlık arka planı */
+    border-color: #454d55; /* Koyu başlık kenarlığı */
+    color: #ffffff;
+    font-weight: 500; /* Başlık fontunu biraz incelt */
+}
+
+.table th, .table td {
+    vertical-align: middle; /* İçeriği dikeyde ortala */
+    padding: 0.9rem; /* Hücre içi boşlukları artır */
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.04); /* Hover rengini hafiflet */
+}
+
+/* Tablo Aksiyon Butonları */
+.table td.text-end .btn {
+    margin-left: 0.3rem; /* Butonlar arasına boşluk */
+}
+
+
+/* Genel Başlık Stilleri */
+h1, h2, h3, h4, h5 {
+    color: #212529; /* Daha koyu başlık rengi */
+    font-weight: 500; /* Başlık font ağırlığı */
+}
+
+h1 {
+    margin-bottom: 1.5rem; /* Ana başlık altına boşluk */
+}
+
+
+/* Form Stilleri */
+.form-group {
+    margin-bottom: 1.2rem; /* Form grupları arasına boşluk */
+}
+
+.form-control, .form-select {
+    border-radius: 0.3rem; /* Form elemanı köşelerini yuvarlat */
+    padding: 0.6rem 0.9rem; /* Form elemanı iç boşlukları */
+}
+
+/* Alert Mesajları */
+.alert {
+    border-radius: 0.3rem;
+}

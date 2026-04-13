@@ -1,0 +1,30 @@
+@model IEnumerable<EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.SoldTickets>
+
+@{
+    ViewData["Title"] = "Biletlerim";
+}
+
+<h1>Biletlerim</h1>
+
+<table class="table table-hover table-striped table-bordered shadow-sm rounded">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.PurchaseDate)</th>
+            <th>@Html.DisplayNameFor(model => model.EventTicket.TicketType)</th>
+            <th>@Html.DisplayNameFor(model => model.EventTicket.Event.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.PaidAmount)</th>
+            <th>@Html.DisplayNameFor(model => model.QRCode)</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.PurchaseDate.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@item.EventTicket?.TicketType</td>
+            <td>@item.EventTicket?.Event?.Name</td>
+            <td>@item.PaidAmount.ToString("C")</td>
+            <td>@item.QRCode</td>
+        </tr>
+}
+    </tbody>
+</table>

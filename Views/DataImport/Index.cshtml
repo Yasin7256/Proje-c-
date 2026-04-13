@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = "Veri İçe Aktarma";
+}
+
+<div class="container mt-4">
+    <h2>Veri İçe Aktarma</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Etkinlik Verileri</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="ImportEvents" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="eventsFile" class="form-label">Etkinlikler CSV Dosyası</label>
+                            <input type="file" class="form-control" id="eventsFile" name="file" accept=".csv">
+                        </div>
+                        <button type="submit" class="btn btn-primary">İçe Aktar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Bilet Verileri</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="ImportEventTickets" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="ticketsFile" class="form-label">Biletler CSV Dosyası</label>
+                            <input type="file" class="form-control" id="ticketsFile" name="file" accept=".csv">
+                        </div>
+                        <button type="submit" class="btn btn-primary">İçe Aktar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Satılan Bilet Verileri</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="ImportSoldTickets" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="soldTicketsFile" class="form-label">Satılan Biletler CSV Dosyası</label>
+                            <input type="file" class="form-control" id="soldTicketsFile" name="file" accept=".csv">
+                        </div>
+                        <button type="submit" class="btn btn-primary">İçe Aktar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Etkinlik Detay Verileri</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="ImportEventData" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="eventDataFile" class="form-label">Etkinlik Detayları CSV Dosyası</label>
+                            <input type="file" class="form-control" id="eventDataFile" name="file" accept=".csv">
+                        </div>
+                        <button type="submit" class="btn btn-primary">İçe Aktar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Katılımcı Verileri</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="ImportAttendees" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="attendeesFile" class="form-label">Katılımcılar CSV Dosyası</label>
+                            <input type="file" class="form-control" id="attendeesFile" name="file" accept=".csv">
+                        </div>
+                        <button type="submit" class="btn btn-primary">İçe Aktar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">CSV Dosya Formatları</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Etkinlikler CSV Formatı:</h6>
+                    <pre>Name,Description,Date,Location,Category,Organizer,MaxAttendees,StartTime,Duration,AgeRestriction,AdditionalInfo</pre>
+
+                    <h6>Biletler CSV Formatı:</h6>
+                    <pre>EventId,TicketType,Price,TotalTickets,Description,Perks</pre>
+
+                    <h6>Satılan Biletler CSV Formatı:</h6>
+                    <pre>EventId,EventTicketId,AttendeeId,FirstName,LastName,Email,Phone,PurchaseDate,PaidAmount,SeatNumber</pre>
+
+                    <h6>Etkinlik Detayları CSV Formatı:</h6>
+                    <pre>EventId,Description,Category,MaxAttendees,Organizer</pre>
+
+                    <h6>Katılımcılar CSV Formatı:</h6>
+                    <pre>FirstName,LastName,Email,Phone</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,64 @@
+@model EtkinlikBiletSatisSitesi.Models.ViewModels.AdminReportsViewModel
+
+@{
+    ViewData["Title"] = "Raporlar";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Raporlar</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Toplam Gelir</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalRevenue.ToString("C")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Toplam Satılan Bilet</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalTicketsSold</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">En Popüler Etkinlik</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MostPopularEvent</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">En Yüksek Gelirli Etkinlik</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.HighestRevenueEvent</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Etkinlik İstatistikleri</div>
+        <div class="card-body p-0">
+            <table class="table mb-0">
+                <thead><tr><th>Etkinlik Adı</th><th>Satılan Bilet</th><th>Gelir</th></tr></thead>
+                <tbody>
+                @foreach (var stat in Model.EventStats)
+                {
+                    <tr>
+                        <td>@stat.EventName</td>
+                        <td>@stat.TotalTicketsSold</td>
+                        <td>@stat.Revenue.ToString("C")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div> 

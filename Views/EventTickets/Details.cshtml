@@ -1,0 +1,52 @@
+@model EtkinlikBiletSatisSitesi.veritabani_dosyalari.Models.EventTickets
+
+@{
+    ViewData["Title"] = "Bilet Detayları";
+}
+
+<div class="container mt-4">
+    <h2>Bilet Detayları</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TicketType)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TicketType)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Price) TL</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TotalTickets)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TotalTickets)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoldTicketsCount)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoldTicketsCount)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Perks)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Perks)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsOnSale)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IsOnSale)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SaleStartDate)</dt>
+                <dd class="col-sm-9">@Model.SaleStartDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SaleEndDate)</dt>
+                <dd class="col-sm-9">@Model.SaleEndDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Event)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Event.Name)</dd>
+
+                <dt class="col-sm-3">Kalan Bilet</dt>
+                <dd class="col-sm-9">@Model.AvailableTickets</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+            <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+        </div>
+    </div>
+</div>

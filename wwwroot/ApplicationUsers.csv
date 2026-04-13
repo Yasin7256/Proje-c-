@@ -1,0 +1,44 @@
+﻿Id;FirstName;LastName;DateOfBirth;Address;City;Country;IsAdmin;RegisterDate;LastLoginDate;IsActive
+1;Ali;Yılmaz;1985-03-15;Bağdat Caddesi No: 123;İstanbul;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+2;Ayşe;Kara;1990-06-22;Cumhuriyet Mah. Sokak No: 45;Ankara;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+3;Mehmet;Demir;1982-09-18;Atatürk Bulvarı No: 12;İzmir;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+4;Zeynep;Çelik;1995-12-25;Gazipaşa Mah. No: 67;Antalya;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+5;Fatma;Öztürk;1978-05-30;Kordon Boyu Caddesi No: 89;Bursa;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+6;Ahmet;Şahin;1988-08-11;Yenişehir Mah. No: 56;Eskişehir;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+7;Elif;Acar;1992-04-06;Fatih Caddesi No: 23;Samsun;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+8;Murat;Kaya;1975-11-21;Ortaköy Mah. Sokak No: 38;İstanbul;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+9;Sevil;Güner;1987-07-19;Yeşilyurt Mah. No: 52;Ankara;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+10;Ece;Demir;1980-04-30;Levent Ofis Kuleleri, Kat:15 No:1501;İstanbul;Türkiye;1;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+11;Burak;Yıldız;1985-01-19;Bahçelievler Mah. No: 23;İstanbul;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+12;Gizem;Kaya;1992-03-25;Atatürk Bulvarı No: 77;Ankara;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+13;Sevgi;Aktaş;1984-06-07;Fenerbahçe Mah. No: 54;İzmir;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+14;Mert;Yücel;1988-10-16;Yenişehir Mah. No: 89;Antalya;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+15;Ezgi;Yurt;1990-02-28;Yeşilköy Mah. No: 12;İstanbul;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+16;Ozan;Demirci;1983-05-23;Bahariye Caddesi No: 67;Eskişehir;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+17;Serap;Kurt;1976-12-15;Fatih Mah. No: 43;Bursa;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+18;Doğan;Yılmaz;1995-11-02;Mevlana Mah. No: 31;Konya;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+19;Bahar;Küçük;1989-09-21;Adnan Menderes Bulvarı No: 5;Adana;Türkiye;0;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+20;Cenk;Korkmaz;1982-07-10;Maslak Ofis Kuleleri, Kat:8 No:802;İstanbul;Türkiye;1;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+21;Yusuf;Güneş;1984-02-14;Bilkent Plaza No: 301;Ankara;Türkiye;1;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+22;Aylin;Özdemir;1987-03-12;Kule Plaza No: 5;İzmir;Türkiye;1;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+23;Merve;Sağlam;1991-09-05;Ofis Kuleleri Kat:12;Bursa;Türkiye;1;2025-05-16 22:09:43.630;2025-05-16 22:09:43.630;1
+24;Zuhal;Tekin;1978-09-03;Akatlar Mah. No: 15;İstanbul;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+25;Kemal;Bozkurt;1983-11-11;Kordon Caddesi No: 90;İzmir;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+26;Derya;Kılıç;1991-05-05;Hacı Bayram Mah. No: 23;Ankara;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+27;Cemal;Aksoy;1985-07-17;Yıldız Mah. No: 12;Antalya;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+28;Gamze;Güler;1989-03-22;Bostanlı Mah. No: 48;İzmir;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+29;Hüseyin;Yılmaz;1977-06-14;Alibeyköy Mah. No: 67;İstanbul;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+30;Selin;Doğru;1994-08-09;Bahçelievler Mah. No: 45;Eskişehir;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+31;Özgür;Polat;1980-12-24;Kavaklı Mah. No: 53;Bursa;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+32;Hatice;Erdoğan;1987-02-11;Yıldıztepe Mah. No: 29;Trabzon;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+33;Ece;Demir;1980-04-30;Levent Ofis Kuleleri, Kat:15 No:1501;İstanbul;Türkiye;1;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+34;Burak;Yıldız;1985-01-19;Bahçelievler Mah. No: 23;İstanbul;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+35;Gizem;Kaya;1992-03-25;Atatürk Bulvarı No: 77;Ankara;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+36;Sevgi;Aktaş;1984-06-07;Fenerbahçe Mah. No: 54;İzmir;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+37;Mert;Yücel;1988-10-16;Yenişehir Mah. No: 89;Antalya;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+38;Ezgi;Yurt;1990-02-28;Yeşilköy Mah. No: 12;İstanbul;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+39;Ozan;Demirci;1983-05-23;Bahariye Caddesi No: 67;Eskişehir;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+40;Serap;Kurt;1976-12-15;Fatih Mah. No: 43;Bursa;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+41;Doğan;Yılmaz;1995-11-02;Mevlana Mah. No: 31;Konya;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+42;Bahar;Küçük;1989-09-21;Adnan Menderes Bulvarı No: 5;Adana;Türkiye;0;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
+43;Cenk;Korkmaz;1982-07-10;Maslak Ofis Kuleleri, Kat:8 No:802;İstanbul;Türkiye;1;2025-05-16 22:10:22.723;2025-05-16 22:10:22.723;1
